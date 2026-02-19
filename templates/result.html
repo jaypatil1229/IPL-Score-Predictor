@@ -1,0 +1,221 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediction Result</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .result-card {
+            background-color: white;
+            padding: 20px;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        .teams {
+            display: flex;
+            justify-content: space-around;
+            margin: 20px 0;
+        }
+        .team {
+            text-align: center;
+            padding: 10px;
+        }
+        .prediction {
+            font-size: 24px;
+            text-align: center;
+            margin: 20px 0;
+            padding: 15px;
+            background-color: #4CAF50;
+            color: white;
+            border-radius: 5px;
+        }
+        .player-list {
+            columns: 2;
+            column-gap: 20px;
+        }
+        h1, h2 {
+            color: #333;
+            text-align: center;
+        }
+        .match-info {
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <h1>IPL 2025 Score Prediction</h1>
+    
+    <div class="result-card">
+        <div class="match-info">
+            <h2>{{ team1 }} vs {{ team2 }}</h2>
+            <p><strong>Stadium:</strong> {{ stadium }}</p>
+            <p><strong>Pitch Type:</strong> {{ pitch_type }}</p>
+        </div>
+        
+        <div class="teams">
+            <div class="team">
+                <h3>{{ team1 }}</h3>
+                <div class="player-list">
+                    <ul>
+                        {% for player in team1_players %}
+                            <li>{{ player }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="team">
+                <h3>{{ team2 }}</h3>
+                <div class="player-list">
+                    <ul>
+                        {% for player in team2_players %}
+                            <li>{{ player }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <div class="prediction">
+            Predicted Score: {{ predicted_score }}-{{ predicted_score + random.randint(-15, 15) }}
+        </div>
+    </div>
+    
+    <div style="text-align: center;">
+        <a href="/" style="display: inline-block; padding: 10px 15px; background-color: #4CAF50; color: white; text-decoration: none; border-radius: 4px;">Make Another Prediction</a>
+    </div>
+</body>
+</html> -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediction Result</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .result-card {
+            background: white;
+            padding: 20px;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        .teams {
+            display: flex;
+            justify-content: space-around;
+            margin: 20px 0;
+        }
+        .team {
+            text-align: center;
+            padding: 10px;
+            width: 45%;
+        }
+        .player-list {
+            columns: 2;
+            column-gap: 20px;
+        }
+        h1, h2 {
+            color: #333;
+            text-align: center;
+        }
+        .match-info {
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .winner {
+            font-size: 28px;
+            font-weight: bold;
+            color: #2E8B57;
+            text-align: center;
+            margin: 20px 0;
+            padding: 15px;
+            background: #f0fff0;
+            border-radius: 5px;
+        }
+        .score {
+            font-size: 20px;
+            margin: 10px 0;
+        }
+        .base-score {
+            font-size: 16px;
+            color: #666;
+        }
+        .final-score {
+            font-weight: bold;
+            color: #2E8B57;
+        }
+    </style>
+</head>
+<body>
+    <h1>IPL 2025 Score Prediction</h1>
+    
+    <div class="result-card">
+        <div class="match-info">
+            <h2>{{ team1 }} vs {{ team2 }}</h2>
+            <p><strong>Stadium:</strong> {{ stadium }}</p>
+            <p><strong>Pitch Type:</strong> {{ pitch_type }}</p>
+        </div>
+        
+        <div class="teams">
+            <div class="team">
+                <h3>{{ team1 }}</h3>
+                <div class="score">
+                    <div class="base-score">Base Prediction: {{ team1_score }}</div>
+                    <div class="final-score">Final Prediction: {{ team1_final }}</div>
+                </div>
+                <h4>Playing XI:</h4>
+                <div class="player-list">
+                    <ul>
+                        {% for player in team1_players %}
+                            <li>{{ player }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="team">
+                <h3>{{ team2 }}</h3>
+                <div class="score">
+                    <div class="base-score">Base Prediction: {{ team2_score }}</div>
+                    <div class="final-score">Final Prediction: {{ team2_final }}</div>
+                </div>
+                <h4>Playing XI:</h4>
+                <div class="player-list">
+                    <ul>
+                        {% for player in team2_players %}
+                            <li>{{ player }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <div class="winner">
+            Predicted Winner: {{ winner }}
+        </div>
+    </div>
+    
+    <div style="text-align: center;">
+        <a href="/" style="display: inline-block; padding: 10px 15px; 
+           background: #4CAF50; color: white; text-decoration: none; border-radius: 4px;">
+           Make Another Prediction
+        </a>
+    </div>
+</body>
+</html>
